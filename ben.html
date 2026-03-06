@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Gerçek Gitar Simülasyonu</title>
+<style>
+body{
+background:#222;
+color:white;
+font-family:sans-serif;
+text-align:center;
+}
+
+h1{
+margin-top:20px;
+}
+
+.guitar{
+position:relative;
+width:600px;
+height:300px;
+margin:auto;
+background:#8B4513;
+border-radius:20px;
+box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.string{
+position:absolute;
+left:0;
+right:0;
+height:4px;
+background:#ccc;
+cursor:pointer;
+transition:0.1s;
+}
+
+.string:hover{
+background:lime;
+}
+
+#string1{top:50px;}
+#string2{top:90px;}
+#string3{top:130px;}
+#string4{top:170px;}
+#string5{top:210px;}
+#string6{top:250px;}
+
+#score{
+font-size:25px;
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+<h1>🎸 Gerçek Gitar Simülasyonu</h1>
+<p>Tel tuşları: A S D F G H</p>
+<div id="score">Puan: 0</div>
+
+<div class="guitar">
+<div class="string" id="string1" data-key="a"></div>
+<div class="string" id="string2" data-key="s"></div>
+<div class="string" id="string3" data-key="d"></div>
+<div class="string" id="string4" data-key="f"></div>
+<div class="string" id="string5" data-key="g"></div>
+<div class="string" id="string6" data-key="h"></div>
+</div>
+
+<script>
+let score=0
+const ctx=new (window.AudioContext||window.webkitAudioContext)()
+
+const sounds={
+a:'https://cdn.jsdelivr.net/gh/saadpasta/guitar-sounds/E2.mp3',
+s:'https://cdn.jsdelivr.net/gh/saadpasta/guitar-sounds/A2.mp3',
+d:'https://cdn.jsdelivr.net/gh/saadpasta/guitar-sounds/D3.mp3',
+f:'https://cdn.jsdelivr.net/gh/saadpasta/guitar-sounds/G3.mp3',
+g:'https://cdn.jsdelivr.net/gh/saadpasta/guitar-sounds/B3.mp3',
+h:'https://cdn.jsdelivr.net/gh/saadpasta/guitar-sounds/E4.mp3'
+}
+
+function playSound(url){
+  const audio = new Audio(url)
+  audio.play()
+}
+
+function activate(key){
+  let str=document.querySelector(`[data-key="${key}"]`)
+  if(!str) return
+
+  str.style.background='lime'
+  setTimeout(()=>{str.style.background='#ccc'},120)
+
+  playSound(sounds[key])
+
+  score++
+  document.getElementById("score").innerText="Puan: "+score
+}
+
+document.addEventListener("keydown",(e)=>{
+  activate(e.key.toLowerCase())
+})
+
+document.querySelectorAll(".string").forEach(s=>{
+  s.onclick=()=>activate(s.dataset.key)
+})
+</script>
+</body>
+</html>
